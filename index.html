@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费的成人网站_本地便民信息服务平台_金乡同城生活指南</title>
+    <meta name="description" content="免费的成人网站是集本地资讯、便民服务、同城社交于一体的综合信息平台。足不出户即可获取金乡最新动态、招聘房产、美食探店等实用信息。我们致力于让每一条信息都真实有用，欢迎随时访问免费的成人网站，解锁你的便捷本地生活新体验。">
+    <meta name="keywords" content="免费的成人网站,免费的成人网站网,金乡同城,金乡便民信息,金乡招聘,金乡房产,金乡美食,免费的成人网站指南">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== 全局基础 ===== */
+        :root {
+            --brand: #e08b3a;
+            --brand-dark: #b86a1f;
+            --brand-light: #f5c77e;
+            --bg-gradient: linear-gradient(150deg, #fff8f0 0%, #fef0e2 40%, #ffe8d6 100%);
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-border: rgba(255, 255, 255, 0.6);
+            --text-dark: #2d3436;
+            --text-light: #4a5568;
+            --text-muted: #718096;
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.14);
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-dark);
+            background: var(--bg-gradient);
+            overflow-x: hidden;
+            opacity: 0;
+            animation: pageFade 0.6s ease forwards;
+        }
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ===== 固定导航栏 ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .brand-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: #fff;
+        }
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 34px;
+        }
+        .nav-menu a {
+            position: relative;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        .nav-menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: var(--brand);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--brand);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ===== 首屏 Banner ===== */
+        .banner {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #fff3e4 0%, #ffe0bd 55%, #ffd2a8 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .banner-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .banner-bg canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .banner::before,
+        .banner::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .banner::before {
+            width: 380px;
+            height: 380px;
+            background: #ffbe76;
+            top: -80px;
+            left: -60px;
+            animation: glowFloat 8s ease-in-out infinite alternate;
+        }
+        .banner::after {
+            width: 320px;
+            height: 320px;
+            background: #fdcb6e;
+            bottom: -100px;
+            right: 10%;
+            animation: glowFloat 10s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes glowFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(30px, -20px) scale(1.08);
+            }
+        }
+        .banner-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding-top: 70px;
+            padding-bottom: 24px;
+            width: 100%;
+        }
+        .banner-left {
+            flex: 1;
+            animation: slideUp 0.7s ease both;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .floating-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 40px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            margin-bottom: 22px;
+        }
+        .floating-tag .arrow {
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+        .floating-tag:hover .arrow {
+            transform: translateX(4px);
+        }
+        .banner-left h1 {
+            font-size: 46px;
+            font-weight: 900;
+            color: #2d3436;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+        .banner-left .lead {
+            color: #5d6d7e;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin-bottom: 8px;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0 28px;
+        }
+        .tag-group .tag {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            color: #3d405b;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(6px);
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .btn.primary {
+            background: var(--brand);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(224, 139, 58, 0.35);
+        }
+        .btn.primary:hover {
+            background: var(--brand-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(184, 106, 31, 0.4);
+        }
+        .btn.ghost {
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--brand-dark);
+            border: 2px solid var(--brand-light);
+            backdrop-filter: blur(8px);
+        }
+        .btn.ghost:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            border-color: var(--brand);
+        }
+        /* 右栏电脑窗口 */
+        .banner-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideUp 0.9s 0.1s ease both;
+        }
+        .window {
+            width: 100%;
+            max-width: 540px;
+            background: #1e272e;
+            border: 6px solid #2d3436;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.28);
+            overflow: hidden;
+        }
+        .window-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #2d3436;
+            padding: 10px 14px;
+        }
+        .window-bar .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .window-bar .dot.red {
+            background: #ff5f57;
+        }
+        .window-bar .dot.yellow {
+            background: #febc2e;
+        }
+        .window-bar .dot.green {
+            background: #28c840;
+        }
+        .window-bar .url {
+            flex: 1;
+            text-align: center;
+            color: #a5b1c2;
+            font-size: 12px;
+            background: #1e272e;
+            border-radius: 4px;
+            padding: 2px 8px;
+            margin-left: 6px;
+        }
+        .window-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 28px 22px;
+            background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+        }
+        .window-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .window-left .app-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .window-left .app-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .window-middle {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .window-middle svg {
+            width: 120px;
+            height: 120px;
+            transform: rotate(-90deg);
+            animation: ringPulse 3s ease-in-out infinite alternate;
+        }
+        .window-middle .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 8;
+        }
+        .window-middle .ring-fg {
+            fill: none;
+            stroke: var(--brand-light);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 252;
+            stroke-dashoffset: 62;
+            animation: ringRotate 6s linear infinite;
+        }
+        @keyframes ringRotate {
+            0% {
+                stroke-dashoffset: 62;
+            }
+            50% {
+                stroke-dashoffset: 30;
+            }
+            100% {
+                stroke-dashoffset: 62;
+            }
+        }
+        @keyframes ringPulse {
+            from {
+                filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+            }
+            to {
+                filter: drop-shadow(0 0 14px rgba(245, 199, 126, 0.8));
+            }
+        }
+        .window-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: 12px;
+        }
+        .window-right .data-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .window-right .data-item span {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .window-right .data-item strong {
+            color: var(--brand-light);
+            font-size: 16px;
+        }
+        /* ===== 通用模块标题 ===== */
+        .section {
+            padding: 90px 0;
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-head h2 {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .section-head .subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .section-head .divider {
+            width: 56px;
+            height: 4px;
+            background: var(--brand);
+            border-radius: 4px;
+            margin: 22px auto 0;
+        }
+        /* ===== 核心优势模块 ===== */
+        #section-advantage {
+            background: linear-gradient(135deg, #3a2e1e, #543a24, #6b442a);
+            position: relative;
+            overflow: hidden;
+        }
+        #section-advantage::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            top: -200px;
+            right: -160px;
+            animation: glowFloat 12s ease-in-out infinite alternate;
+        }
+        #section-advantage .section-head h2 {
+            color: #fff;
+        }
+        #section-advantage .section-head .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .advantage-card {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-pill);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 36px 40px;
+            text-align: center;
+            color: #fff;
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(245, 199, 126, 0.7);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .advantage-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 22px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+        .advantage-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .advantage-card p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        /* ===== 精选视频模块 ===== */
+        #section-video {
+            background: #fff;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(224, 139, 58, 0.25);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+        }
+        .video-category {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 30px;
+            backdrop-filter: blur(6px);
+            z-index: 2;
+        }
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            z-index: 2;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .play-btn::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 55%;
+            transform: translate(-50%, -50%);
+            border-left: 18px solid var(--brand);
+            border-top: 11px solid transparent;
+            border-bottom: 11px solid transparent;
+        }
+        .play-btn:hover {
+            background: #fff;
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .video-duration {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 18px;
+            color: #8899aa;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-meta span::before {
+            content: "▶";
+            font-size: 11px;
+        }
+        .video-meta span:last-child::before {
+            content: "👍";
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tags span {
+            font-size: 12px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: #f1f3f5;
+            color: #555;
+        }
+        .tags .tag-video {
+            background: var(--brand);
+            color: #fff;
+        }
+        /* ===== 相关资讯模块 ===== */
+        #section-news {
+            background: #fafaf7;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(224, 139, 58, 0.2);
+        }
+        .news-date {
+            font-size: 14px;
+            color: var(--brand);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text-dark);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 56px;
+            margin-bottom: 12px;
+        }
+        .news-summary {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+        .news-link {
+            font-size: 14px;
+            color: #999;
+            font-weight: 600;
+            transition: color 0.3s;
+            margin-top: auto;
+        }
+        .news-link:hover {
+            color: var(--brand);
+        }
+        /* ===== 常见问题 FAQ ===== */
+        #section-faq {
+            background: #fdf6ef;
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-item {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 26px 30px;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow);
+            border-color: rgba(224, 139, 58, 0.2);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--brand);
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question i {
+            font-size: 22px;
+            color: var(--brand);
+        }
+        .faq-toggle {
+            margin-left: auto;
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--brand);
+            border-radius: 50%;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        .faq-toggle::before,
+        .faq-toggle::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            background: var(--brand);
+            width: 12px;
+            height: 2px;
+            transform: translate(-50%, -50%);
+        }
+        .faq-toggle::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+            transition: opacity 0.3s;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        .faq-item.active .faq-toggle::after {
+            opacity: 0;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease;
+            padding: 0 6px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+            padding-top: 18px;
+            margin-top: 14px;
+            border-top: 1px dashed #eee;
+        }
+        .faq-answer ul {
+            padding-left: 20px;
+            color: #555;
+            line-height: 2.1;
+        }
+        /* ===== 评论留言模块 ===== */
+        #section-comment {
+            background: #fff;
+        }
+        .comment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fdfaf8;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 44px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+        }
+        .comment-form .form-card {
+            background: #f5efe9;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 100px;
+        }
+        .form-card input,
+        .form-card textarea {
+            font-family: inherit;
+            font-size: 15px;
+            border: 1px solid #e2ddd7;
+            border-radius: 14px;
+            padding: 14px 18px;
+            background: #fff;
+            color: var(--text-dark);
+            width: 100%;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .form-card input:focus,
+        .form-card textarea:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(224, 139, 58, 0.12);
+        }
+        .form-card textarea {
+            min-height: 160px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+        .form-card .btn {
+            align-self: flex-start;
+            font-size: 15px;
+            padding: 12px 28px;
+        }
+        .comment-list {
+            max-height: 620px;
+            overflow-y: auto;
+            padding-right: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 6px;
+        }
+        .comment-item {
+            background: #faf6f2;
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+        .comment-head {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .comment-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--brand);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .comment-username {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+        .comment-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: #aaa;
+            white-space: nowrap;
+        }
+        .comment-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 30px;
+            font-size: 12px;
+            color: var(--brand);
+            margin-bottom: 10px;
+        }
+        .comment-text {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.75;
+            margin-bottom: 12px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+            color: #aaa;
+        }
+        .comment-footer .like,
+        .comment-footer .reply {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .comment-footer .like:hover {
+            color: var(--brand);
+        }
+        .comment-footer .reply:hover {
+            color: var(--brand);
+        }
+        .load-more-hint {
+            text-align: center;
+            padding: 18px 0 6px;
+            color: #bbb;
+            font-size: 14px;
+        }
+        .load-more-hint i {
+            animation: bounceDown 2s infinite;
+            display: inline-block;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(5px);
+            }
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: #2d3436;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 40px 20px;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+        .site-footer a {
+            color: var(--brand-light);
+        }
+        /* ===== 响应式适配 ===== */
+        @media (max-width: 1024px) {
+            .banner-content {
+                flex-direction: column;
+                gap: 40px;
+                padding-bottom: 40px;
+            }
+            .banner-right {
+                width: 100%;
+                max-width: 560px;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-container {
+                grid-template-columns: 1fr;
+            }
+            .comment-form .form-card {
+                position: static;
+            }
+        }
+        @media (max-width: 640px) {
+            body {
+                font-size: 16px;
+                line-height: 1.85;
+            }
+            .nav-menu {
+                display: none;
+                /* 移动端隐藏菜单，保持极简 */
+            }
+            .brand-name {
+                font-size: 18px;
+            }
+            .banner-left h1 {
+                font-size: 30px;
+            }
+            .banner-left .lead {
+                font-size: 15px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .advantage-card {
+                border-radius: 36px;
+                padding: 26px 24px;
+            }
+            .section-head h2 {
+                font-size: 28px;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .window-body {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .window-left,
+            .window-right {
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                gap: 16px;
+            }
+            .window-middle {
+                order: -1;
+            }
+            .comment-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== 固定导航栏 ===== -->
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a class="brand" href="/" aria-label="免费的成人网站首页">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.1L2.5 12.3H5V21h5v-6h4v6h5v-8.7h2.5L12 2.1z"/>
+                    </svg>
+                </span>
+                <span class="brand-name">免费的成人网站</span>
+            </a>
+            <nav class="nav-menu" aria-label="主导航">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">评论留言</a>
+            </nav>
+        </div>
+    </header>
+    <!-- ===== 首屏 Banner ===== -->
+    <section class="banner" aria-label="免费的成人网站首屏介绍">
+        <div class="banner-bg"><canvas id="particle-canvas"></canvas></div>
+        <div class="container banner-content">
+            <div class="banner-left">
+                <span class="floating-tag">✨ 免费的成人网站指南 <span class="arrow">→</span></span>
+                <h1>一站式解锁金乡本地生活</h1>
+                <p class="lead">这里聚合了金乡县最全的便民信息、商家优惠与同城社交，让您足不出户，尽享便捷。</p>
+                <p class="lead">每天实时更新，精准触达每一个金乡人的日常生活。</p>
+                <div class="tag-group">
+                    <span class="tag">同城资讯</span>
+                    <span class="tag">便民服务</span>
+                    <span class="tag">人才招聘</span>
+                    <span class="tag">房产租售</span>
+                    <span class="tag">美食推荐</span>
+                </div>
+                <div class="btn-group">
+                    <a href="#section-advantage" class="btn primary">立即体验</a>
+                    <a href="#section-video" class="btn ghost">观看视频</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="window">
+                    <div class="window-bar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="url">jxlife.cc</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="window-left">
+                            <span class="app-icon">🏠</span>
+                            <span class="app-name">免费的成人网站</span>
+                        </div>
+                        <div class="window-middle">
+                            <svg viewBox="0 0 100 100" aria-label="实时服务健康度 75%">
+                                <circle class="ring-bg" cx="50" cy="50" r="40"/>
+                                <circle class="ring-fg" cx="50" cy="50" r="40"/>
+                                <text x="50" y="58" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold" transform="rotate(90 50 50)">75%</text>
+                            </svg>
+                        </div>
+                        <div class="window-right">
+                            <div class="data-item"><span>今日访问</span><strong>12.8k</strong></div>
+                            <div class="data-item"><span>信息更新</span><strong>2.4k</strong></div>
+                            <div class="data-item"><span>同城用户</span><strong>36.2k</strong></div>
+                            <div class="data-item"><span>在线商家</span><strong>526</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 核心优势模块 ===== -->
+    <section id="section-advantage" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>核心优势</h2>
+                <p class="subtitle">为什么越来越多的金乡人选择免费的成人网站？</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <h3>本地信息全覆盖</h3>
+                    <p>政务、民生、商超、教育、医疗等各类本地信息，一站式满足您的多方需求。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13zM8 14h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+                    </div>
+                    <h3>智能分类检索</h3>
+                    <p>精细化分类与关键词搜索，帮您快速锁定目标信息，告别无效浏览。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-6-5.3-6-11a6 6 0 1112 0c0 5.7-6 11-6 11zm0-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                    </div>
+                    <h3>同城社交互动</h3>
+                    <p>邻里之间互帮互助，兴趣圈子交流活跃，让线上沟通更有温度。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h7v8l10-12h-7l0-8z"/></svg>
+                    </div>
+                    <h3>实时动态更新</h3>
+                    <p>热门频道分钟级刷新，突发资讯第一时间推送，让您永远快人一步。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-8-2a4 4 0 100-8 4 4 0 000 8zm0-2a2 2 0 110-4 2 2 0 010 4z"/></svg>
+                    </div>
+                    <h3>多端无缝体验</h3>
+                    <p>网站、小程序、手机浏览器全打通，账号数据实时同步，随处可用。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                    </div>
+                    <h3>真实安全可靠</h3>
+                    <p>发布信息实名认证，违规内容智能过滤，全力守护您的每次信任。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 精选视频模块 ===== -->
+    <section id="section-video" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>精选视频 <span style="color: var(--brand);">本地</span> 现场</h2>
+                <p class="subtitle">用镜头带你直击免费的成人网站第一现场</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #ff9966, #ff5e62);">
+                        <span class="video-category">🍜 美食探店</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">08:32</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">金乡老字号小吃探店合集</h3>
+                        <p class="video-desc">深入街头巷尾，带你探寻本地人爱吃的老味道。</p>
+                        <div class="video-meta"><span>1280次观看</span><span>356点赞</span></div>
+                        <div class="tags"><span class="tag-video">热门</span><span class="tag">探店</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb);">
+                        <span class="video-category">🏞️ 城市风光</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">05:17</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">清晨的金乡街道慢直播</h3>
+                        <p class="video-desc">清晨的第一缕阳光洒在街道上，这座城市正缓缓醒来。</p>
+                        <div class="video-meta"><span>864次观看</span><span>210点赞</span></div>
+                        <div class="tags"><span class="tag-video">慢直播</span><span class="tag">风景</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #fbc2eb, #a6c1ee);">
+                        <span class="video-category">🎤 本地访谈</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">15:04</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">金乡手艺人的坚守与传承</h3>
+                        <p class="video-desc">对话非遗传承人，了解三十年的老手艺故事。</p>
+                        <div class="video-meta"><span>2.1k次观看</span><span>512点赞</span></div>
+                        <div class="tags"><span class="tag-video">人物</span><span class="tag">文化</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #fad0c4, #ffd1ff);">
+                        <span class="video-category">🏠 楼市看房</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">12:48</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">航拍金乡热门新楼盘</h3>
+                        <p class="video-desc">从高空视角俯瞰周边配套，实景解析户型与采光。</p>
+                        <div class="video-meta"><span>956次观看</span><span>188点赞</span></div>
+                        <div class="tags"><span class="tag-video">房产</span><span class="tag">航拍</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #84fab0, #8fd3f4);">
+                        <span class="video-category">🚗 交通出行</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">03:29</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">金乡公交新线路首发体验</h3>
+                        <p class="video-desc">跟随镜头快速了解新开通的环城快线站点走向。</p>
+                        <div class="video-meta"><span>732次观看</span><span>95点赞</span></div>
+                        <div class="tags"><span class="tag-video">出行</span><span class="tag">公交</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                        <span class="video-category">🎉 同城活动</span>
+                        <button class="play-btn" aria-label="播放视频"></button>
+                        <span class="video-duration">10:22</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">金乡首届美食节现场盛况</h3>
+                        <p class="video-desc">现场人潮涌动的画面，隔着屏幕都能感受到热闹。</p>
+                        <div class="video-meta"><span>3.4k次观看</span><span>980点赞</span></div>
+                        <div class="tags"><span class="tag-video">活动</span><span class="tag">美食</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 相关资讯模块 ===== -->
+    <section id="section-news" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>相关资讯</h2>
+                <p class="subtitle">聚焦金乡大事小情，看见身边的每一次变化</p>
+                <div class="divider"></div>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date" data-date></div>
+                    <h3 class="news-title">金乡县升级智慧农贸市场</h3>
+                    <p class="news-summary">改造后的市场实现电子支付全覆盖，市民买菜体验焕然一新。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date" data-date></div>
+                    <h3 class="news-title">金乡蒜薹丰收季 产销对接忙</h3>
+                    <p class="news-summary">今年蒜薹品质良好，产地收购价格较去年稳中有升。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date" data-date></div>
+                    <h3 class="news-title">济宁大道金乡段拓宽工程通车</h3>
+                    <p class="news-summary">双向六车道正式投入使用，通勤时间大幅缩短。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date" data-date></div>
+                    <h3 class="news-title">金乡社区“15分钟便民生活圈”再扩容</h3>
+                    <p class="news-summary">新增两家便民服务中心，覆盖周边十二个小区。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date" data-date></div>
+                    <h3 class="news-title">本地电商直播基地正式启用</h3>
+                    <p class="news-summary">为金乡特色农产品打开了线上销售新渠道。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date" data-date></div>
+                    <h3 class="news-title">金乡冬季供暖管网检修全面启动</h3>
+                    <p class="news-summary">确保今冬供暖稳定，目前已排查管网30余公里。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 常见问题 FAQ 模块 ===== -->
+    <section id="section-faq" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>常见问题</h2>
+                <p class="subtitle">关于免费的成人网站的那些事，一次讲明白</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i> 免费的成人网站是什么平台？<span class="faq-toggle"></span></div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>免费的成人网站是专注本地服务的综合信息门户，覆盖金乡人的日常所需。</li>
+                            <li>平台聚合了资讯、招聘、房产、美食、二手等多元频道。</li>
+                            <li>提供电脑端与移动端适配，方便用户随时访问。</li>
+                            <li>主要由本地运营团队维护，内容更新贴近真实生活。</li>
+                            <li>用户无需注册也可浏览大部分公开信息。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i> 免费的成人网站有哪些特色功能？<span class="faq-toggle"></span></div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>设有同城信息自助发布功能，支持用户自行发布分类广告。</li>
+                            <li>智能搜索与分类筛选让信息获取更精准高效。</li>
+                            <li>商家黄页与优惠活动专区，方便发现身边好店。</li>
+                            <li>专属本地社群模块，促进邻里交流与互助。</li>
+                            <li>信息提醒功能可及时推送用户关注的动态。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i> 如何在免费的成人网站上发布便民信息？<span class="faq-toggle"></span></div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>用户可通过首页“发布信息”入口进入发布页面。</li>
+                            <li>选择正确分类并填写标题、描述、联系方式即可提交。</li>
+                            <li>信息发布后需等待系统审核，审核通过后方可公开显示。</li>
+                            <li>平台提供置顶与加精等增值服务，提升信息曝光量。</li>
+                            <li>发布时请遵守平台规则，严禁违规违法内容。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i> 免费的成人网站的信息更新速度快吗？<span class="faq-toggle"></span></div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>平台采用人工+系统双重更新机制，关键频道每日多次刷新。</li>
+                            <li>招聘、房产等热门板块信息平均每小时更新一次。</li>
+                            <li>用户发布的信息会在审核后立即进入列表。</li>
+                            <li>网站首页根据时效性动态展示最新内容。</li>
+                            <li>移动端推送与站点同步更新，几乎无延迟。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i> 免费的成人网站如何保障信息真实可靠？<span class="faq-toggle"></span></div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>平台要求发布者实名认证，降低虚假信息风险。</li>
+                            <li>系统自动过滤敏感词与明显垃圾广告。</li>
+                            <li>用户可对每一条信息举报，运营团队会及时处理。</li>
+                            <li>高频类别如房产、招聘均要求补充必要资质材料。</li>
+                            <li>定期清理失效信息，维护信息池的干净有效。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i> 免费的成人网站是否支持手机访问？<span class="faq-toggle"></span></div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>支持，站点采用响应式设计，手机浏览器可直接访问。</li>
+                            <li>也可在微信小程序内搜索“免费的成人网站”使用。</li>
+                            <li>iOS与Android设备均可通过浏览器获得完整体验。</li>
+                            <li>手机端支持扫码快捷登录，操作更省时。</li>
+                            <li>未来将上线独立App，目前已在开发内测阶段。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 评论留言模块 ===== -->
+    <section id="section-comment" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>评论留言</h2>
+                <p class="subtitle">你的声音，我们认真倾听</p>
+                <div class="divider"></div>
+            </div>
+            <div class="comment-container">
+                <div class="comment-form">
+                    <div class="form-card">
+                        <input type="text" placeholder="你的昵称" maxlength="12" aria-label="昵称">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..." aria-label="留言内容"></textarea>
+                        <button class="btn primary">↑ 发布留言</button>
+                    </div>
+                </div>
+                <div class="comment-list" id="commentList">
+                    <!-- 评论由 JS 动态渲染 -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 页脚 ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 免费的成人网站 jxlife.cc 版权所有</p>
+            <p>本站内容部分来源于网络，如涉及版权或侵权请联系我们处理。</p>
+        </div>
+    </footer>
+    <!-- ===== 自定义 JavaScript ===== -->
+    <script>
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = canvas.offsetWidth;
+            let height = canvas.height = canvas.offsetHeight;
+            const particles = Array.from({ length: 70 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                a: Math.random() * 0.4 + 0.1
+            }));
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(224, 139, 58, ${p.a})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+        // ===== FAQ 手风琴互斥 =====
+        (function() {
+            const questions = document.querySelectorAll('.faq-question');
+            questions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const parent = this.closest('.faq-item');
+                    const isActive = parent.classList.contains('active');
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    if (!isActive) {
+                        parent.classList.add('active');
+                    }
+                });
+            });
+        })();
+        // ===== 资讯日期动态生成（近90天，2026年内倒序） =====
+        (function() {
+            const dateEls = document.querySelectorAll('.news-date');
+            if (!dateEls.length) return;
+            const now = new Date('2026-05-07T00:00:00');
+            const dates = [];
+            for (let i = 0; i < dateEls.length; i++) {
+                const offset = i * 5 + Math.floor(Math.random() * 3);
+                const d = new Date(now);
+                d.setDate(d.getDate() - offset);
+                dates.push(d);
+            }
+            dates.sort((a, b) => b - a);
+            dateEls.forEach((el, i) => {
+                const d = dates[i];
+                el.textContent = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            });
+        })();
+        // ===== 评论数据与渲染 =====
+        (function() {
+            const comments = [
+                { name: '清风徐来', content: '免费的成人网站真的方便，招聘信息更新很快，前两天刚找到工作。', tag: '热议', likes: 286, replies: 12 },
+                { name: '金乡小灵通', content: '二手房源很多，终于给爸妈换了个电梯房，感谢平台。', tag: '热门', likes: 190, replies: 8 },
+                { name: '麦田守望者', content: '美食栏目推荐的那家羊肉汤确实绝，点赞！', tag: '好评', likes: 354, replies: 21 },
+                { name: '老王不老', content: '页面很干净，浏览起来不累。', tag: '理性', likes: 45, replies: 2 },
+                { name: '济宁阿凯', content: '希望增加兴趣小组功能，想找钓友。', tag: '观点', likes: 78, replies: 9 },
+                { name: '运河边的猫', content: '相亲交友板块能不能多点真实头像。', tag: '讨论', likes: 112, replies: 17 },
+                { name: '蒜乡人', content: '手机版有点卡，希望优化一下。', tag: '观点', likes: 33, replies: 4 },
+                { name: '北街老李', content: '查学区房必备，信息很全面。', tag: '好评', likes: 210, replies: 6 },
+                { name: '都市放牛', content: '房产中介好多，平台审核再严点就好了。', tag: '理性', likes: 67, replies: 5 },
+                { name: '椒盐土豆', content: '快递代收点查询非常实用。', tag: '热门', likes: 145, replies: 3 },
+                { name: '晴天小筑', content: '没想到老家也有这么方便的APP。', tag: '热议', likes: 231, replies: 14 },
+                { name: '小确幸呀', content: '便民电话本太全了，水电煤一站式查。', tag: '好评', likes: 168, replies: 7 },
+                { name: '牧马人', content: '希望开通二手交易验货担保。', tag: '建议', likes: 89, replies: 6 },
+                { name: '南方之南', content: '外卖优惠券更新快，省了不少。', tag: '热门', likes: 302, replies: 11 },
+                { name: '面包超人', content: '短视频栏目挺接地气，支持。', tag: '精彩', likes: 121, replies: 4 },
+                { name: '隔壁小王', content: '招聘简历投递后反馈很快。', tag: '好评', likes: 175, replies: 9 },
+                { name: '三斤大栗', content: '能查公交线路到站时间，通勤方便多了。', tag: '实用', likes: 198, replies: 13 },
+                { name: '阿狸的桃酥', content: '希望增加天气预警推送，前几天暴雨没收到。', tag: '建议', likes: 56, replies: 3 },
+                { name: '看星星的人', content: '平台客服态度好，处理问题很快。', tag: '好评', likes: 87, replies: 2 },
+                { name: '夜半歌', content: '逛了逛综合市场，很多本地特产。', tag: '精彩', likes: 154, replies: 5 },
+                { name: '绿野仙踪', content: '期待更多本地企业入驻。', tag: '热议', likes: 64, replies: 4 },
+                { name: '桃子汽水', content: '页面配色舒服，看着不疲劳。', tag: '好评', likes: 102, replies: 6 },
+                { name: '薄荷微凉', content: '评论功能有点少，希望可以楼中楼。', tag: '观点', likes: 47, replies: 8 },
+                { name: '孤舟蓑笠', content: '地图找店很精准，路痴福音。', tag: '实用', likes: 223, replies: 10 },
+                { name: '旧时光', content: '建议增加宠物领养板块。', tag: '建议', likes: 130, replies: 16 },
+                { name: '在路上', content: '热点资讯更新及时，比某些大站还准。', tag: '热议', likes: 276, replies: 12 },
+                { name: '远山近水', content: '上次发的卖二手书，半天就出了。', tag: '好评', likes: 89, replies: 3 },
+                { name: '风铃的夏', content: '希望优化图片上传速度。', tag: '建议', likes: 42, replies: 2 },
+                { name: '大脚印', content: '同城活动太少了，期待线下聚会。', tag: '观点', likes: 98, replies: 7 },
+                { name: '南巷旧人', content: '房产地图功能很实用。', tag: '实用', likes: 167, replies: 5 },
+                { name: '一心一意', content: '广告略多，但还能接受。', tag: '理性', likes: 28, replies: 1 },
+                { name: '半盏流年', content: '希望推出积分兑换优惠券。', tag: '建议', likes: 75, replies: 6 },
+                { name: '雨季不再', content: '微店功能不错，朋友在里面开了小店。', tag: '精彩', likes: 132, replies: 9 },
+                { name: '慢慢懂', content: '查公积金缴费记录方便。', tag: '好评', likes: 84, replies: 3 },
+                { name: '追风少年', content: '希望增加老年版大字模式。', tag: '建议', likes: 66, replies: 4 },
+                { name: '安静角落', content: '信息分类很细，找东西快。', tag: '实用', likes: 149, replies: 7 },
+                { name: '一诺千金', content: '注册登录还要验证码，有点繁琐，但安全。', tag: '理性', likes: 51, replies: 2 },
+                { name: '蓝海微光', content: '美食视频看饿了，深夜勿点。', tag: '精彩', likes: 288, replies: 13 },
+                { name: '吃货小张', content: '希望支持多门店收藏。', tag: '建议', likes: 92, replies: 5 },
+                { name: '砖家阿伟', content: '招聘板块的薪资待遇比我之前用过的平台透明。', tag: '好评', likes: 201, replies: 8 },
+                { name: '柠檬不酸', content: '智能推荐越来越懂我了。', tag: '热议', likes: 176, replies: 6 },
+                { name: '落叶飘零', content: '希望增加家政服务评价。', tag: '建议', likes: 69, replies: 3 },
+                { name: '北极星', content: '本地新闻挺接地气。', tag: '好评', likes: 118, replies: 4 },
+                { name: '巷口猫叔', content: '相亲板块真实资料多一些就好了。', tag: '观点', likes: 104, replies: 9 },
+                { name: '北方孤狼', content: '希望增加离线浏览功能。', tag: '建议', likes: 37, replies: 2 },
+                { name: '轻舟已过', content: '客服电话打通过，服务不错。', tag: '好评', likes: 73, replies: 1 },
+                { name: '花开半夏', content: '和周边县市平台比，免费的成人网站细节更用心。', tag: '精彩', likes: 149, replies: 5 },
+                { name: '微光女神', content: '希望支持手机号一键登录。', tag: '建议', likes: 88, replies: 4 },
+                { name: '给理想一点时间', content: '停车缴费提醒功能太好了，不怕忘缴费。', tag: '实用', likes: 214, replies: 10 },
+                { name: '不约而同', content: '希望更多社区加入，扩大覆盖面。', tag: '热议', likes: 142, replies: 7 }
+            ];
+            // 随机时间戳：近30天内，精确到分钟
+            const now = new Date('2026-05-07T23:59:59');
+            const timeList = comments.map(() => {
+                const d = new Date(now.getTime() - Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000));
+                d.setMinutes(d.getMinutes() + Math.floor(Math.random() * 60));
+                return d;
+            });
+            const sorted = comments
+                .map((c, i) => ({ ...c, date: timeList[i] }))
+                .sort((a, b) => b.date - a.date);
+            const listEl = document.getElementById('commentList');
+            if (listEl) {
+                sorted.forEach(c => {
+                    const item = document.createElement('div');
+                    item.className = 'comment-item';
+                    const avatarChar = c.name.charAt(0);
+                    const month = String(c.date.getMonth() + 1).padStart(2, '0');
+                    const day = String(c.date.getDate()).padStart(2, '0');
+                    const hour = String(c.date.getHours()).padStart(2, '0');
+                    const minute = String(c.date.getMinutes()).padStart(2, '0');
+                    item.innerHTML = `
+                        <div class="comment-head">
+                            <span class="comment-avatar">${avatarChar}</span>
+                            <span class="comment-username">${c.name}</span>
+                            <span class="comment-time">2026-${month}-${day} ${hour}:${minute}</span>
+                        </div>
+                        <span class="comment-tag">${c.tag}</span>
+                        <p class="comment-text">${c.content}</p>
+                        <div class="comment-footer">
+                            <span class="reply">↩ 回复</span>
+                            <span class="like">👍 ${c.likes}</span>
+                            <span>💬 ${c.replies}</span>
+                        </div>
+                    `;
+                    listEl.appendChild(item);
+                });
+                const hint = document.createElement('div');
+                hint.className = 'load-more-hint';
+                hint.innerHTML = '<span>向下滑动查看更多留言</span> <i>↓</i>';
+                listEl.appendChild(hint);
+            }
+        })();
+    </script>
+    <!-- ===== 结构化数据：FAQ + Video + Article ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "免费的成人网站是什么平台？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "1. 免费的成人网站是专注本地服务的综合信息门户，覆盖金乡人的日常所需。 2. 平台聚合了资讯、招聘、房产、美食、二手等多元频道。 3. 提供电脑端与移动端适配，方便用户随时访问。 4. 主要由本地运营团队维护，内容更新贴近真实生活。 5. 用户无需注册也可浏览大部分公开信息。"
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "免费的成人网站有哪些特色功能？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "1. 设有同城信息自助发布功能，支持用户自行发布分类广告。 2. 智能搜索与分类筛选让信息获取更精准高效。 3. 商家黄页与优惠活动专区，方便发现身边好店。 4. 专属本地社群模块，促进邻里交流与互助。 5. 信息提醒功能可及时推送用户关注的动态。"
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "如何在免费的成人网站上发布便民信息？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "1. 用户可通过首页“发布信息”入口进入发布页面。 2. 选择正确分类并填写标题、描述、联系方式即可提交。 3. 信息发布后需等待系统审核，审核通过后方可公开显示。 4. 平台提供置顶与加精等增值服务，提升信息曝光量。 5. 发布时请遵守平台规则，严禁违规违法内容。"
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "免费的成人网站的信息更新速度快吗？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "1. 平台采用人工+系统双重更新机制，关键频道每日多次刷新。 2. 招聘、房产等热门板块信息平均每小时更新一次。 3. 用户发布的信息会在审核后立即进入列表。 4. 网站首页根据时效性动态展示最新内容。 5. 移动端推送与站点同步更新，几乎无延迟。"
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "免费的成人网站如何保障信息真实可靠？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "1. 平台要求发布者实名认证，降低虚假信息风险。 2. 系统自动过滤敏感词与明显垃圾广告。 3. 用户可对每一条信息举报，运营团队会及时处理。 4. 高频类别如房产、招聘均要求补充必要资质材料。 5. 定期清理失效信息，维护信息池的干净有效。"
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "免费的成人网站是否支持手机访问？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "1. 支持，站点采用响应式设计，手机浏览器可直接访问。 2. 也可在微信小程序内搜索“免费的成人网站”使用。 3. iOS与Android设备均可通过浏览器获得完整体验。 4. 手机端支持扫码快捷登录，操作更省时。 5. 未来将上线独立App，目前已在开发内测阶段。"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "金乡老字号小吃探店合集",
+                    "description": "深入金乡街头巷尾，带你探寻本地人爱吃的老味道。",
+                    "thumbnailUrl": "https://jxlife.cc/img/video-1.jpg",
+                    "uploadDate": "2026-04-28",
+                    "duration": "PT8M32S"
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "清晨的金乡街道慢直播",
+                    "description": "清晨的第一缕阳光洒在街道上，这座城市正缓缓醒来。",
+                    "thumbnailUrl": "https://jxlife.cc/img/video-2.jpg",
+                    "uploadDate": "2026-05-01",
+                    "duration": "PT5M17S"
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "金乡手艺人的坚守与传承",
+                    "description": "对话非遗传承人，了解三十年的老手艺故事。",
+                    "thumbnailUrl": "https://jxlife.cc/img/video-3.jpg",
+                    "uploadDate": "2026-04-25",
+                    "duration": "PT15M4S"
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "航拍金乡热门新楼盘",
+                    "description": "从高空视角俯瞰周边配套，实景解析户型与采光。",
+                    "thumbnailUrl": "https://jxlife.cc/img/video-4.jpg",
+                    "uploadDate": "2026-05-03",
+                    "duration": "PT12M48S"
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "金乡公交新线路首发体验",
+                    "description": "跟随镜头快速了解新开通的环城快线站点走向。",
+                    "thumbnailUrl": "https://jxlife.cc/img/video-5.jpg",
+                    "uploadDate": "2026-04-20",
+                    "duration": "PT3M29S"
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "金乡首届美食节现场盛况",
+                    "description": "现场人潮涌动的画面，隔着屏幕都能感受到热闹。",
+                    "thumbnailUrl": "https://jxlife.cc/img/video-6.jpg",
+                    "uploadDate": "2026-05-06",
+                    "duration": "PT10M22S"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "金乡县升级智慧农贸市场",
+                    "description": "改造后的市场实现电子支付全覆盖，市民买菜体验焕然一新。",
+                    "datePublished": "2026-05-07"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "金乡蒜薹丰收季 产销对接忙",
+                    "description": "今年蒜薹品质良好，产地收购价格较去年稳中有升。",
+                    "datePublished": "2026-05-05"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "济宁大道金乡段拓宽工程通车",
+                    "description": "双向六车道正式投入使用，通勤时间大幅缩短。",
+                    "datePublished": "2026-05-02"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "金乡社区“15分钟便民生活圈”再扩容",
+                    "description": "新增两家便民服务中心，覆盖周边十二个小区。",
+                    "datePublished": "2026-04-28"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "本地电商直播基地正式启用",
+                    "description": "为金乡特色农产品打开了线上销售新渠道。",
+                    "datePublished": "2026-04-22"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "金乡冬季供暖管网检修全面启动",
+                    "description": "确保今冬供暖稳定，目前已排查管网30余公里。",
+                    "datePublished": "2026-04-15"
+                }
+            ]
+        }
+    </script>
+</body>
+</html>
